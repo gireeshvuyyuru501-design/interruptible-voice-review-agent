@@ -1,30 +1,27 @@
 # Interruptible Voice Review Agent
 
-Streaming chunks, cancellation on interruption, and durable human handoff for a simulated ledger timeout.
+A local demonstration of cancelling an in-progress response when a caller interrupts and creating one durable human-review case for a simulated ledger timeout.
 
-## Run and verify
+## Tech stack
 
-Use Python 3.10 or newer. From this folder run:
+- Python 3.10+
+- `asyncio` for cancellable response streaming
+- SQLite through Python's standard-library `sqlite3` module for the review queue
+
+## Run
+
+From this project folder:
 
 ```powershell
 python demo.py
 ```
 
-The default run uses the Python standard library and synthetic data. It raises an error if a check fails.
+## Verified result
 
-## Verified demo output
+The demo emitted one response chunk, cancelled the pending text chunks when interrupted, and recorded one review case despite a repeated handoff. The run passed, as did `python -m compileall -q demo.py`.
 
-```text
-Agent: Checking your payment.
-Caller interrupted. Pending response chunks cancelled.
-Human review queue: [('DEMO-CALL-001', 'ledger timeout')]
-PASS: interruption stopped output and repeated timeout created one review case
-```
+Actual captured terminal output: [demo/demo-output.txt](demo/demo-output.txt).
 
 ## Scope
 
-The stream emits text chunks to demonstrate interruption handling. No microphone, speech synthesis, or live telephony is connected.
-
-## Publish
-
-Follow [COPILOT_HANDOFF.md](COPILOT_HANDOFF.md).
+The response stream consists of text chunks. The ledger timeout is simulated. No microphone, speech recognition, speech synthesis, live telephony, or payment provider is connected.

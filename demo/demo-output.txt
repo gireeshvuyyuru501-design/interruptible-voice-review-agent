@@ -1,0 +1,4 @@
+Agent: Checking your payment.
+Caller interrupted. Pending response chunks cancelled.
+Human review queue: [('DEMO-CALL-001', 'ledger timeout')]
+PASS: interruption stopped output and repeated timeout created one review case
